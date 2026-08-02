@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# five-by-six
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A Wordle-style word-guessing game: guess a secret 5-letter word in 6 tries. Each guess is scored letter by letter — correct position, present but misplaced, or absent — and a new answer is selected deterministically each day.
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Status
 
-## React Compiler
+The core game logic is implemented and tested, but the UI is not yet wired up — `App.tsx` currently still shows the default Vite starter page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+- `npm run dev` — start the Vite dev server
+- `npm run build` — type-check (`tsc -b`) and build for production
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run Oxlint
+- `npm test` — run the Vitest test suite
+- `npm run test:ui` — run Vitest with the interactive UI
+
+## How it works
+
+- `src/lib/gameLogic.ts` — scores a guess against the answer, correctly handling duplicate letters (e.g. guessing "SORRY" against answer "CRANE" marks only one R as present, since CRANE has just one).
+- `src/lib/wordSelector.ts` — picks the word of the day deterministically from `src/data/answers.ts`, based on the current UTC calendar date, so everyone playing on the same day gets the same word.
+- `src/data/words.ts` — the larger dictionary used to validate which 5-letter words are accepted as guesses.
