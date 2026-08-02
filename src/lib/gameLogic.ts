@@ -38,6 +38,10 @@ export function evaluateGuess(guess: string, answer: string): GuessResult {
   return result;
 }
 
+export function isValidWord(word: string, wordList: string[]): boolean {
+  return wordList.includes(word.toUpperCase());
+}
+
 export function isGameWon(result: GuessResult): boolean {
   return result.every((l) => l.state === "correct");
 }
