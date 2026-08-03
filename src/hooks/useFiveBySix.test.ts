@@ -25,6 +25,20 @@ describe("useFiveBySix (hook surface)", () => {
     act(() => result.current.addLetter("A"));
     expect(result.current.state.currentGuess).toBe("A");
   });
+  it("never grows currentGuess beyond 5 letters", () => {
+    const { result } = renderHook(() => useFiveBySix());
+    act(() => "CRANES".split("").forEach((l) => result.current.addLetter(l)));
+    expect(result.current.state.currentGuess).toBe("CRANE");
+  });
+  it("deletes the last letter", () => {
+    const { result } = renderHook(() => useFiveBySix());
+    act(() => {
+      result.current.addLetter("C");
+      result.current.addLetter("R");
+    });
+    act(() => result.current.deleteLetter());
+    expect(result.current.state.currentGuess).toBe("C");
+  });
 });
 
 describe("reducer (pure state transitions)", () => {
@@ -35,5 +49,24 @@ describe("reducer (pure state transitions)", () => {
     );
     expect(next.error).toBe("Not in word list");
     expect(next.guesses).toHaveLength(0);
+  });
+  it('sets gameStatus to "won" when the guess matches the answer', () => {
+    const next = reducer(
+      { ...baseState, currentGuess: "CRANE" },
+      { type: "SUBMIT_GUESS" },
+    );
+    expect(next.gameStatus).toBe("won");
+    expect(next.guesses).toHaveLength(1);
+    expect(next.currentGuess).toBe(""); // currentGuess resets after a submit
+  });
+  it('sets gameStatus to "lost" on the 6th wrong guess', () => {
+    const fiveWrong = Array(5)
+      .fill(null)
+      .map(() => evaluateGuess("WORLD", "CRANE"));
+    const next = reducer(
+      { ...baseState, guesses: fiveWrong, currentGuess: "PLANT" },
+      { type: "SUBMIT_GUESS" },
+    );
+    expect(next.gameStatus).toBe("lost");
   });
 });
