@@ -54,6 +54,13 @@ export function reducer(state: GameState, action: Action): GameState {
       };
     }
 
+    case "DELETE_LETTER": {
+      return {
+        ...state,
+        currentGuess: state.currentGuess.slice(0, -1), // remove last character
+      };
+    }
+
     default:
       return state;
   }
@@ -87,6 +94,10 @@ export function useFiveBySix() {
     [],
   );
   const submitGuess = useCallback(() => dispatch({ type: "SUBMIT_GUESS" }), []);
+  const deleteLetter = useCallback(
+    () => dispatch({ type: "DELETE_LETTER" }),
+    [],
+  );
 
-  return { state, addLetter, submitGuess };
+  return { state, addLetter, submitGuess, deleteLetter };
 }
