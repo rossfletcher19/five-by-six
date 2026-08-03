@@ -24,6 +24,36 @@ export function reducer(state: GameState, action: Action): GameState {
       };
     }
 
+    case "SUBMIT_GUESS": {
+      // guard: need exactly 5 letters
+      if (state.currentGuess.length < 5) return state;
+
+      // guard: word must be an accepted guess. We check BOTH lists because in
+      // real Wordle the answer bank is not a subset of the guess dictionary —
+      // without this, the day's answer might not be a "valid guess" and the
+      // player literally couldn't submit the correct word. isValidWord handles
+      // case-normalisation, so this stays correct regardless of list casing.
+      const accepted =
+        isValidWord(state.currentGuess, VALID_GUESSES) ||
+        isValidWord(state.currentGuess, ANSWERS);
+      if (!accepted) {
+        return { ...state, error: "Not in word list" };
+      }
+
+      const result = evaluateGuess(state.currentGuess, state.answer);
+      const newGuesses = [...state.guesses, result];
+      const won = isGameWon(result);
+      const lost = !won && newGuesses.length >= state.maxGuesses;
+
+      return {
+        ...state,
+        guesses: newGuesses,
+        currentGuess: "",
+        error: null,
+        gameStatus: won ? "won" : lost ? "lost" : "playing",
+      };
+    }
+
     default:
       return state;
   }
@@ -56,6 +86,7 @@ export function useFiveBySix() {
     (letter: string) => dispatch({ type: "ADD_LETTER", letter }),
     [],
   );
+  const submitGuess = useCallback(() => dispatch({ type: "SUBMIT_GUESS" }), []);
 
-  return { state, addLetter };
+  return { state, addLetter, submitGuess };
 }
