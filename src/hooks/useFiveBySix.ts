@@ -61,6 +61,9 @@ export function reducer(state: GameState, action: Action): GameState {
       };
     }
 
+    case "RESET":
+      return createInitialState();
+
     default:
       return state;
   }
@@ -98,6 +101,7 @@ export function useFiveBySix() {
     () => dispatch({ type: "DELETE_LETTER" }),
     [],
   );
+  const reset = useCallback(() => dispatch({ type: "RESET" }), []);
 
-  return { state, addLetter, submitGuess, deleteLetter };
+  return { state, addLetter, submitGuess, deleteLetter, reset };
 }
