@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-// import { useFiveBySix, reducer } from "./useFiveBySix";
+import { useFiveBySix, reducer } from "./useFiveBySix";
 import { evaluateGuess } from "../lib/gameLogic";
 import type { GameState } from "../types/game";
 
