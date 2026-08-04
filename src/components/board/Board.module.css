@@ -1,0 +1,12 @@
+.board {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.row {
+    display: flex;
+    gap: 5px;
+}
