@@ -6,7 +6,7 @@ Built with React 19, TypeScript, and Vite.
 
 ## Status
 
-The core game logic is implemented and tested, but the UI is not yet wired up — `App.tsx` currently still shows the default Vite starter page.
+The game is fully playable — `App.tsx` wires the game logic up to a board, an on-screen and physical keyboard, and win/loss messaging.
 
 ## Getting started
 
