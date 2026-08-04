@@ -39,7 +39,7 @@ export function evaluateGuess(guess: string, answer: string): GuessResult {
 }
 
 export function isValidWord(word: string, wordList: string[]): boolean {
-  return wordList.includes(word.toUpperCase());
+  return wordList.includes(word.toLowerCase());
 }
 
 export function isGameWon(result: GuessResult): boolean {
