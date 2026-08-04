@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateGuess, isGameWon } from './gameLogic';
+import { evaluateGuess, isGameWon, isValidWord } from './gameLogic';
 
 /*
   Scenario: Correct letter in correct position
@@ -74,5 +74,21 @@ describe('isGameWon', () => {
   it("returns false when any letter is not correct", () => {
     const result = evaluateGuess("CRANE", "WORLD");
     expect(isGameWon(result)).toBe(false);
+  });
+});
+
+describe("isValidWord", () => {
+  // the word list is stored lowercase (see src/data/words.ts), but game state
+  // always holds guesses uppercase — isValidWord must bridge that casing gap.
+  it("accepts an uppercase guess against a lowercase word list", () => {
+    expect(isValidWord("CRANE", ["crane", "world"])).toBe(true);
+  });
+
+  it("accepts a lowercase guess against a lowercase word list", () => {
+    expect(isValidWord("crane", ["crane", "world"])).toBe(true);
+  });
+
+  it("rejects a word not present in the list", () => {
+    expect(isValidWord("ZZZZZ", ["crane", "world"])).toBe(false);
   });
 });
