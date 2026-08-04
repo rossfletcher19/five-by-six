@@ -8,6 +8,8 @@ Built with React 19, TypeScript, and Vite.
 
 The game is fully playable — `App.tsx` wires the game logic up to a board, an on-screen and physical keyboard, and win/loss messaging.
 
+![Five by Six](./src/assets/fiveBySix1.png)
+
 ## Getting started
 
 ```sh
