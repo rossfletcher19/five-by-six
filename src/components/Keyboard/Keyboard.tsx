@@ -1,5 +1,5 @@
 import type { GuessResult } from "../../types/game";
-// import { deriveKeyboardState } from "../../lib/keyboardState";
+import { deriveKeyboardState } from "../../lib/keyboardState";
 import { Key } from "./Key";
 import styles from "./Keyboard.module.css";
 
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function Keyboard({ guesses, onLetter, onEnter, onDelete }: Props) {
-  // const keyStates = deriveKeyboardState(guesses);
+  const keyStates = deriveKeyboardState(guesses);
 
   function handleKey(label: string) {
     if (label === "ENTER") onEnter();
@@ -33,7 +33,7 @@ export function Keyboard({ guesses, onLetter, onEnter, onDelete }: Props) {
             <Key
               key={label}
               label={label}
-              // state={keyStates[label] ?? "empty"}
+              state={keyStates[label] ?? "empty"}
               onClick={handleKey}
               wide={label === "ENTER" || label === "⌫"}
             />
