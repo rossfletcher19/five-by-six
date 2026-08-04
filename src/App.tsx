@@ -2,7 +2,11 @@ import { useFiveBySix } from "./hooks/useFiveBySix";
 import { Board } from "./components/board/Board";
 import { useKeyboardInput } from "./hooks/useKeyboardInput";
 import { Keyboard } from "./components/Keyboard/Keyboard";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.png";
 import styles from "./App.module.css";
+import "./App.css";
 
 export default function App() {
   const { state, addLetter, deleteLetter, submitGuess } = useFiveBySix();
@@ -47,6 +51,11 @@ export default function App() {
           onDelete={deleteLetter}
         />
       </main>
+      <div className="hero">
+        <img src={heroImg} className="base" width="170" height="179" alt="" />
+        <img src={reactLogo} className="framework" alt="React logo" />
+        <img src={viteLogo} className="vite" alt="Vite logo" />
+      </div>
     </div>
   );
 }
