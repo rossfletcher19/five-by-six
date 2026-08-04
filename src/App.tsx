@@ -1,5 +1,7 @@
 import { useFiveBySix } from "./hooks/useFiveBySix";
 import { Board } from "./components/board/Board";
+// import { useKeyboardInput } from "./hooks/useKeyboardInput";
+import { Keyboard } from "./components/Keyboard/Keyboard";
 import styles from "./App.module.css";
 
 export default function App() {
@@ -8,7 +10,7 @@ export default function App() {
   return (
     <div className={styles.app}>
       <header className={styles.header}>
-        <h1>Wordle</h1>
+        <h1>Five by Six </h1>
       </header>
 
       <main className={styles.main}>
@@ -31,6 +33,13 @@ export default function App() {
             The word was {state.answer}
           </p>
         )}
+
+        <Keyboard
+          guesses={state.guesses}
+          onLetter={addLetter}
+          onEnter={submitGuess}
+          onDelete={deleteLetter}
+        />
       </main>
     </div>
   );
