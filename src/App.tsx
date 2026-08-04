@@ -1,11 +1,17 @@
 import { useFiveBySix } from "./hooks/useFiveBySix";
 import { Board } from "./components/board/Board";
-// import { useKeyboardInput } from "./hooks/useKeyboardInput";
+import { useKeyboardInput } from "./hooks/useKeyboardInput";
 import { Keyboard } from "./components/Keyboard/Keyboard";
 import styles from "./App.module.css";
 
 export default function App() {
   const { state, addLetter, deleteLetter, submitGuess } = useFiveBySix();
+
+  useKeyboardInput({
+    onLetter: addLetter,
+    onDelete: deleteLetter,
+    onEnter: submitGuess,
+  });
 
   return (
     <div className={styles.app}>
