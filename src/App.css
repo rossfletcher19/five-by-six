@@ -39,3 +39,28 @@
             rotateY(39deg) scale(0.8);
     }
 }
+
+.built-with {
+    display: none;
+    text-align: center;
+    margin-top: -8px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.built-with .credit-logo {
+    height: 16px;
+    width: 16px;
+    vertical-align: -3px;
+    margin: 0 2px;
+}
+
+@media (max-width: 820px) {
+    .hero {
+        display: none;
+    }
+
+    .built-with {
+        display: block;
+    }
+}

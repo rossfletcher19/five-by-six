@@ -50,6 +50,12 @@ export default function App() {
           onEnter={submitGuess}
           onDelete={deleteLetter}
         />
+
+        <p className="built-with">
+          Built with <img src={viteLogo} className="credit-logo" alt="" />{" "}
+          Vite and <img src={reactLogo} className="credit-logo" alt="" />{" "}
+          React
+        </p>
       </main>
       <div className="hero">
         <img src={heroImg} className="base" width="170" height="179" alt="" />
