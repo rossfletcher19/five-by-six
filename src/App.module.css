@@ -28,16 +28,3 @@
     padding: 32px 16px;
 }
 
-.error {
-    color: #d93025;
-    font-weight: 600;
-    margin: 0;
-}
-
-.message {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-h);
-    margin: 0;
-    text-transform: capitalize;
-}
