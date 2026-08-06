@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { GuessResult } from "../../types/game";
+import type { ToastMessage } from "../../hooks/useToast";
 import { Tile } from "./Tile";
+import { ToastContainer } from "../Toast/Toast";
 import styles from "./Board.module.css";
 
 interface Props {
   guesses: GuessResult[]; // submitted guesses
   currentGuess: string; // what the player is currently typing
   maxGuesses?: number;
+  error?: string | null; // set when the active row's submission was rejected
+  toasts?: ToastMessage[];
 }
 
 const TILE_DELAY_MS = 300; // stagger between each tile's flip, left to right
@@ -98,5 +102,18 @@ export function Board({
       );
     });
 
-  return <div className={styles.board}>{rows}</div>;
+  // anchor the toast over the 2nd-from-bottom row, regardless of maxGuesses
+  const toastRowIndex = Math.max(maxGuesses - 2, 0);
+  const rowHeight = TILE_SIZE_PX + ROW_GAP_PX;
+  const toastTop = toastRowIndex * rowHeight + TILE_SIZE_PX / 2;
+  const boardStyle = {
+    "--toast-top": `${toastTop}px`,
+  } as CSSProperties;
+
+  return (
+    <div className={styles.board} style={boardStyle} ref={setBoardNode}>
+      {rows}
+      {boardNode && <ToastContainer toasts={toasts} target={boardNode} />}
+    </div>
+  );
 }
