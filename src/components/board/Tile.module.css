@@ -36,3 +36,19 @@
     border-color: #787c7e;
     color: white;
 }
+
+@keyframes flip {
+    0% {
+        transform: rotateX(0deg);
+    }
+    50% {
+        transform: rotateX(-90deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+.flip {
+    animation: flip 600ms ease-in;
+}

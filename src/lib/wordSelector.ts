@@ -8,7 +8,10 @@ export function getDailyWord(): string {
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const dayIndex = Math.floor((today - start) / 86400000);
   // 86400000 = ms in one day. % wraps once we exhaust the list, so it never runs out.
-  console.log("dayIndex", dayIndex);
-  console.log(ANSWERS[dayIndex % ANSWERS.length].toUpperCase());
+
+  // logs to show answer for testing
+  // console.log("dayIndex", dayIndex);
+  // console.log(ANSWERS[dayIndex % ANSWERS.length].toUpperCase());
+
   return ANSWERS[dayIndex % ANSWERS.length].toUpperCase();
 }
